@@ -13,11 +13,9 @@ import reflectifyGamefc from './assets/project_assets/reflectify/gamefc.png'
 import reflectifyGamequiz from './assets/project_assets/reflectify/gamequiz.png'
 import reflectifyGenerateset from './assets/project_assets/reflectify/generateset.png'
 import reflectifyQuizzes from './assets/project_assets/reflectify/quizzes.png'
-
 import reflectifyLogoImg from './assets/project_assets/reflectify/reflectifylogo.png'
 import skypetsLogoImg from './assets/project_assets/skypets/skypetslogo.png'
 import kitkatlensLogoImg from './assets/project_assets/kitkatlens/kitkatlenslogo.jpg'
-
 import openaiLogo from './assets/project_assets/portfolio/openai.png'
 import projectsLogo from './assets/project_assets/portfolio/projects.png'
 import tsuLogo from './assets/project_assets/portfolio/tsulogo.png'
@@ -27,7 +25,6 @@ import contactLogo from './assets/project_assets/portfolio/contact.png'
 import artworkLogo from './assets/project_assets/portfolio/artwork.svg'
 import instagramLogo from './assets/project_assets/portfolio/instagram.svg'
 import phLogo from './assets/project_assets/portfolio/ph.svg'
-
 
 const techIcons: Record<string, { label: string; icon: string }> = {
   react: { label: 'React', icon: 'https://cdn.simpleicons.org/react/61DAFB' },
@@ -53,7 +50,8 @@ function getYouTubeThumbnail(videoUrl: string): string | null {
 
 const websiteProjects = [
   {
-    title: 'Reflectify: A Gamified LMS with Spaced Repetition Algorithm and Flashcard Automation using GPT-4o mini',
+    title:
+      'Reflectify: A Gamified LMS with Spaced Repetition Algorithm and Flashcard Automation using GPT-4o mini',
     logo: reflectifyLogoImg,
     type: 'Capstone Project',
     description:
@@ -73,13 +71,13 @@ const websiteProjects = [
     ],
   },
   {
-  title: 'Personal Portfolio',
-  logo: hjLogoImg,
-  type: 'Personal Project',
-  description:
-    'This very site — a personal portfolio built to showcase my projects, artwork, and background, with a custom design system, smooth animations, and an image/video gallery built from scratch.',
-  stack: ['react', 'vite', 'typescript'],
-},
+    title: 'Personal Portfolio',
+    logo: hjLogoImg,
+    type: 'Personal Project',
+    description:
+      'This very site — a personal portfolio built to showcase my projects, artwork, and background, with a custom design system, smooth animations, and an image/video gallery built from scratch.',
+    stack: ['react', 'vite', 'typescript'],
+  },
   {
     title: 'SkyPets',
     logo: skypetsLogoImg,
@@ -89,9 +87,19 @@ const websiteProjects = [
     stack: ['php', 'mysql', 'cloudinary', 'figma'],
     videoUrl: 'https://www.youtube.com/embed/PmhS-wPU3Zw',
   },
+
+    {
+    title: 'Sci Me Up!',
+    type: 'Solo Project',
+    status: 'ongoing',
+    description:
+      'an interactive playground where you drag elements together to trigger real chemical reactions, and build living cells organelle by organelle. Curiosity-driven, science-accurate, no textbook required.',
+    stack: ['react', 'vite', 'typescript'],
+  },
+  
   {
     title: 'SkyPets Official',
-    type: 'Ongoing Project',
+    type: 'Ongoing Solo Project',
     status: 'ongoing',
     description:
       'The official, production version of SkyPets — expanding on the original case study with a live platform for creating and sharing pet memorials.',
@@ -100,10 +108,9 @@ const websiteProjects = [
   {
     title: 'kitkat.lens_',
     logo: kitkatlensLogoImg,
-    type: 'Ongoing Project',
+    type: 'Ongoing Solo Project',
     status: 'ongoing',
-    description:
-      'A landing page project currently in development.',
+    description: 'A landing page project currently in development.',
     stack: [],
   },
 ]
@@ -123,7 +130,7 @@ const artworkPieces = [
   },
 ]
 
-//AVAILABILITY
+// AVAILABILITY
 const availabilityStatus: 'open' | 'employed' | 'busy' = 'open'
 
 const statusConfig = {
@@ -161,12 +168,14 @@ function App() {
 
   const openGallery = (images: string[], index: number) => setGallery({ images, index })
   const closeGallery = () => setGallery(null)
+
   const showPrev = () =>
     setGallery((current) =>
       current
         ? { ...current, index: (current.index - 1 + current.images.length) % current.images.length }
         : current
     )
+
   const showNext = () =>
     setGallery((current) =>
       current ? { ...current, index: (current.index + 1) % current.images.length } : current
@@ -281,18 +290,6 @@ function App() {
           box-shadow: 0 8px 18px rgba(24, 32, 43, 0.14);
           background-color: #ffffff;
         }
-        @keyframes slideUp {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .bg-glass { animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        .bg-glass:nth-child(1) { animation-delay: 0.1s; }
-        .bg-glass:nth-child(2) { animation-delay: 0.2s; }
-        .bg-glass:nth-child(3) { animation-delay: 0.3s; }
-        .bg-glass:nth-child(4) { animation-delay: 0.4s; }
-        .bg-glass:nth-child(5) { animation-delay: 0.5s; }
-        .bg-glass:nth-child(6) { animation-delay: 0.6s; }
-
         @keyframes marquee {
           from { transform: translateX(0); }
           to { transform: translateX(-50%); }
@@ -305,8 +302,6 @@ function App() {
         .marquee-wrapper:hover .marquee-track {
           animation-play-state: paused;
         }
-
-
 
         ::-webkit-scrollbar-track {
           background: #e7e8e4;
@@ -334,7 +329,7 @@ function App() {
           <a href="#home" className="flex items-center gap-2 font-mono text-[1.05rem] text-text no-underline font-bold">
             <img src={hjLogoImg} alt="HJ Logo" className="h-7 w-auto object-contain" />
           </a>
-          
+
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-7">
             {navItems.map((item) => (
@@ -348,7 +343,7 @@ function App() {
               </a>
             ))}
           </div>
-          
+
           {/* Mobile Menu Button */}
           <button
             type="button"
@@ -366,7 +361,7 @@ function App() {
             </svg>
           </button>
         </div>
-        
+
         {/* Mobile Navigation Menu */}
         {menuOpen && (
           <div className="md:hidden bg-nav-glass backdrop-blur-md border-b border-border/40 animate-in fade-in slide-in-from-top-2">
@@ -390,15 +385,27 @@ function App() {
       </nav>
 
       <div className="max-w-6xl mx-auto px-6">
-        <header id="home" className="grid grid-cols-1 md:grid-cols-[1.7fr_0.9fr] gap-10 items-center pt-[110px] pb-24">
+        <header
+          id="home"
+          className="relative grid grid-cols-1 md:grid-cols-[1.7fr_0.9fr] gap-10 items-center pt-[110px] pb-24 bg-cover bg-center bg-no-repeat rounded-2xl"
+        >
           <div>
-            <div className={`inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full border border-border/40 bg-glass text-xs font-mono text-text/80 ${ready ? 'rise rise-1' : 'opacity-0'}`}>
-  <span className="relative flex h-2 w-2">
-    <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${statusConfig[availabilityStatus].color}`}></span>
-    <span className={`relative inline-flex rounded-full h-2 w-2 ${statusConfig[availabilityStatus].color}`}></span>
-  </span>
-  {statusConfig[availabilityStatus].label}
-</div>
+            <div
+              className={`inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full border border-border/40 bg-glass text-xs font-mono text-text/80 ${
+                ready ? 'rise rise-1' : 'opacity-0'
+              }`}
+            >
+              <span className="relative flex h-2 w-2">
+                <span
+                  className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${statusConfig[availabilityStatus].color}`}
+                ></span>
+                <span
+                  className={`relative inline-flex rounded-full h-2 w-2 ${statusConfig[availabilityStatus].color}`}
+                ></span>
+              </span>
+              {statusConfig[availabilityStatus].label}
+            </div>
+
             <h2
               className={`m-0 mb-4 text-[0.95rem] tracking-wide text-text/70 font-mono ${
                 ready ? 'rise rise-1' : 'opacity-0'
@@ -406,6 +413,7 @@ function App() {
             >
               Full-Stack Developer &amp; Artist
             </h2>
+
             <h1
               className={`m-0 mb-6 text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[1.1] ${
                 ready ? 'rise rise-2' : 'opacity-0'
@@ -414,6 +422,7 @@ function App() {
             >
               Hi, I'm Hanie Fe Junio
             </h1>
+
             <p
               className={`text-lg max-w-[480px] text-text/80 leading-relaxed ${
                 ready ? 'rise rise-3' : 'opacity-0'
@@ -421,14 +430,14 @@ function App() {
             >
               I build thoughtful digital experiences that balance visual impact with intuitive interaction.
             </p>
+
             <div className={`flex items-center gap-6 mt-8 ${ready ? 'rise rise-4' : 'opacity-0'}`}>
               <a
-                
-  href="#projects"
-  className="inline-flex items-center px-5 py-2.5 rounded-full bg-accent text-white text-sm font-medium no-underline transition-transform duration-200 hover:-translate-y-0.5 shadow-sm kode-mono-btn"
->
-  View projects
-</a>
+                href="#projects"
+                className="inline-flex items-center px-5 py-2.5 rounded-full bg-accent text-white text-sm font-medium no-underline transition-transform duration-200 hover:-translate-y-0.5 shadow-sm kode-mono-btn"
+              >
+                View projects
+              </a>
               <a href="#artwork" className="link-underline text-sm text-text kode-mono-btn">
                 See artwork
               </a>
@@ -437,13 +446,20 @@ function App() {
 
           <div className={`relative max-w-[280px] mx-auto md:ml-auto md:mr-0 ${ready ? 'rise rise-5' : 'opacity-0'}`}>
             <img
-  src={meImage}
-  alt="Hanie Fe"
-  className="w-full aspect-[4/5] object-cover border-[4px] border-[#384C37] shadow-custom rounded-2xl"
-/>
+              src={meImage}
+              alt="Hanie Fe"
+              className="w-full aspect-[4/5] object-cover border-[4px] border-[#384C37] shadow-custom rounded-2xl"
+            />
           </div>
-                  <div className={`col-span-full mt-4 ${ready ? 'rise rise-5' : 'opacity-0'}`}>
-<p className="m-0 mb-3 text-xs uppercase tracking-widest  text-text/50 font-mono font-bold">Tools I Use</p>            <div className="marquee-wrapper overflow-hidden" style={{ maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)' }}>
+
+          <div className={`col-span-full mt-4 ${ready ? 'rise rise-5' : 'opacity-0'}`}>
+            <p className="m-0 mb-3 text-xs uppercase tracking-widest text-text/50 font-mono font-bold">
+              Tools I Use
+            </p>
+            <div
+              className="marquee-wrapper overflow-hidden"
+              style={{ maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)' }}
+            >
               <div className="marquee-track gap-3">
                 {[...allTechKeys, ...allTechKeys].map((techKey, index) => {
                   const tech = techIcons[techKey]
@@ -474,20 +490,26 @@ function App() {
           </section>
 
           <section id="background" className="py-16 border-t border-border/40">
-            <h2 className="m-0 mb-10 text-3xl font-bold flex items-center gap-3" style={{ fontFamily: "'Kode Mono', monospace", fontWeight: 700, letterSpacing: '-0.02em' }}>
+            <h2
+              className="m-0 mb-10 text-3xl font-bold flex items-center gap-3"
+              style={{ fontFamily: "'Kode Mono', monospace", fontWeight: 700, letterSpacing: '-0.02em' }}
+            >
               <img src={educationLogo} alt="" className="h-10 w-auto object-contain" />
               Education & Experience
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              
               {/* Education & Experience */}
               <div className="space-y-10">
                 <div className="bg-glass rounded-lg p-5 border border-border/40 hover:shadow-custom transition-all duration-300">
                   <div className="flex items-start gap-4">
                     <img src={tsuLogo} alt="Tarlac State University" className="h-16 w-auto object-contain flex-shrink-0" />
                     <div className="flex-1">
-                      <h3 className="text-sm font-semibold tracking-wider text-text/70 uppercase mb-3 font-mono">Education</h3>
-                      <h4 className="text-lg font-normal m-0 text-text mb-1">Bachelor of Science in Information Technology (Cum Laude)</h4>
+                      <h3 className="text-sm font-semibold tracking-wider text-text/70 uppercase mb-3 font-mono">
+                        Education
+                      </h3>
+                      <h4 className="text-lg font-normal m-0 text-text mb-1">
+                        Bachelor of Science in Information Technology (Cum Laude)
+                      </h4>
                       <p className="text-sm text-text/80 m-0">Major in Web and Mobile Application</p>
                       <p className="text-sm font-medium text-text m-0">Tarlac State University</p>
                       <p className="text-xs text-text/70 m-0 font-mono mt-2">2022–2026</p>
@@ -499,19 +521,31 @@ function App() {
                   <div className="flex items-start gap-4">
                     <img src={pgtLogo} alt="Provincial Government of Tarlac" className="h-16 w-auto object-contain flex-shrink-0" />
                     <div className="flex-1">
-                      <h3 className="text-sm font-semibold tracking-wider text-text/70 uppercase mb-3 font-mono">Experience</h3>
+                      <h3 className="text-sm font-semibold tracking-wider text-text/70 uppercase mb-3 font-mono">
+                        Experience
+                      </h3>
                       <h4 className="text-lg font-normal m-0 text-text mb-1">IT Support Intern (4 Months OJT)</h4>
-                      <p className="text-sm font-medium text-text m-0">Provincial Government of Tarlac — Provincial Human Resource Management Office</p>
-                      <p className="text-xs text-text/70 m-0 mt-2">Hardware & software troubleshooting, system maintenance, and network configuration.</p>
+                      <p className="text-sm font-medium text-text m-0">
+                        Provincial Government of Tarlac — Provincial Human Resource Management Office
+                      </p>
+                      <p className="text-xs text-text/70 m-0 mt-2">
+                        Hardware & software troubleshooting, system maintenance, and network configuration.
+                      </p>
                     </div>
                   </div>
                 </div>
 
                 <div className="bg-glass rounded-lg p-5 border border-border/40 hover:shadow-custom transition-all duration-300">
-                  <h3 className="text-sm font-semibold tracking-wider text-text/70 uppercase mb-4 font-mono">Certificates</h3>
+                  <h3 className="text-sm font-semibold tracking-wider text-text/70 uppercase mb-4 font-mono">
+                    Certificates
+                  </h3>
                   <ul className="space-y-2 text-sm text-text/80 m-0 pl-0 list-none">
-                    <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent"></span> CCNA: Introduction to Networks</li>
-                    <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent"></span> CCNAv7: Switching, Routing, and Wireless Essentials</li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent"></span> CCNA: Introduction to Networks
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent"></span> CCNAv7: Switching, Routing, and Wireless Essentials
+                    </li>
                   </ul>
                 </div>
               </div>
@@ -519,43 +553,68 @@ function App() {
               {/* Skills & Seminars */}
               <div className="space-y-10">
                 <div className="bg-glass rounded-lg p-5 border border-border/40 hover:shadow-custom transition-all duration-300">
-                  <h3 className="text-sm font-semibold tracking-wider text-text/70 uppercase mb-4 font-mono">Skills</h3>
+                  <h3 className="text-sm font-semibold tracking-wider text-text/70 uppercase mb-4 font-mono">
+                    Skills
+                  </h3>
                   <div className="space-y-3 text-sm text-text/80">
                     <div>
-                      <strong className="text-text font-medium">Languages & Frameworks:</strong> JavaScript, TypeScript, React, Java, HTML, CSS, Basic Backend, Server Setup, API Integration
+                      <strong className="text-text font-medium">Languages & Frameworks:</strong> JavaScript,
+                      TypeScript, React, Java, HTML, CSS, Basic Backend, Server Setup, API Integration
                     </div>
                     <div>
-                      <strong className="text-text font-medium">Mobile & Tools:</strong> Capacitor, Ionic, Git, GitHub, Firebase
+                      <strong className="text-text font-medium">Mobile & Tools:</strong> Capacitor, Ionic, Git,
+                      GitHub, Firebase
                     </div>
                     <div>
-                      <strong className="text-text font-medium">Creative Skills:</strong> Digital Art, Graphic Design, UI/UX Design
+                      <strong className="text-text font-medium">Creative Skills:</strong> Digital Art, Graphic
+                      Design, UI/UX Design
                     </div>
                     <div>
-                      <strong className="text-text font-medium">IT Support:</strong> Hardware & Software Troubleshooting, System Maintenance, Network Configuration, Data Entry & Documentation
+                      <strong className="text-text font-medium">IT Support:</strong> Hardware & Software
+                      Troubleshooting, System Maintenance, Network Configuration, Data Entry & Documentation
                     </div>
                     <div>
-                      <strong className="text-text font-medium">Professional Competencies:</strong> Teamwork and Collaboration, Time Management
+                      <strong className="text-text font-medium">Professional Competencies:</strong> Teamwork and
+                      Collaboration, Time Management
                     </div>
                   </div>
                 </div>
 
                 <div className="bg-glass rounded-lg p-5 border border-border/40 hover:shadow-custom transition-all duration-300">
-                  <h3 className="text-sm font-semibold tracking-wider text-text/70 uppercase mb-4 font-mono">Seminars & Webinars</h3>
+                  <h3 className="text-sm font-semibold tracking-wider text-text/70 uppercase mb-4 font-mono">
+                    Seminars & Webinars
+                  </h3>
                   <ul className="space-y-2 text-sm text-text/80 m-0 pl-0 list-none">
-                    <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Web Development Training: Good Coding and Implementation</li>
-                    <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Information Session on Data Privacy Awareness</li>
-                    <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Network Devices: Switches, Routers, Firewalls, and Wi-Fi Standards & Configuration</li>
-                    <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Seminar on Network Design and Implementation</li>
-                    <li className="flex items-start gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Cloud and DevOps Basics</li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Web Development Training:
+                      Good Coding and Implementation
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Information Session on
+                      Data Privacy Awareness
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Network Devices: Switches,
+                      Routers, Firewalls, and Wi-Fi Standards & Configuration
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Seminar on Network Design
+                      and Implementation
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Cloud and DevOps Basics
+                    </li>
                   </ul>
                 </div>
               </div>
-
             </div>
           </section>
 
           <section id="projects" className="py-16 border-t border-border/40">
-            <h2 className="m-0 mb-10 text-3xl font-bold flex items-center gap-3" style={{ fontFamily: "'Kode Mono', monospace", fontWeight: 700, letterSpacing: '-0.02em' }}>
+            <h2
+              className="m-0 mb-10 text-3xl font-bold flex items-center gap-3"
+              style={{ fontFamily: "'Kode Mono', monospace", fontWeight: 700, letterSpacing: '-0.02em' }}
+            >
               <img src={projectsLogo} alt="" className="h-10 w-auto object-contain" />
               Projects ({websiteProjects.length})
             </h2>
@@ -574,7 +633,7 @@ function App() {
                           Ongoing
                         </span>
                       )}
-                    </p>                    
+                    </p>
                     {project.logo ? (
                       <img
                         src={project.logo}
@@ -582,7 +641,12 @@ function App() {
                         className="mt-4 h-24 w-auto object-contain"
                       />
                     ) : null}
-                    <h3 className="m-0 mt-1 text-xl font-normal" style={{ fontFamily: "'Fredoka', sans-serif", fontWeight: 400, letterSpacing: '-0.02em' }}>{project.title}</h3>
+                    <h3
+                      className="m-0 mt-1 text-xl font-normal"
+                      style={{ fontFamily: "'Fredoka', sans-serif", fontWeight: 400, letterSpacing: '-0.02em' }}
+                    >
+                      {project.title}
+                    </h3>
                   </div>
                   <div>
                     <p className="text-text/80 leading-relaxed text-justify">{project.description}</p>
@@ -661,7 +725,10 @@ function App() {
           </section>
 
           <section id="artwork" className="py-16 border-t border-border/40">
-            <h2 className="m-0 mb-10 text-3xl font-bold flex items-center gap-3" style={{ fontFamily: "'Kode Mono', monospace", fontWeight: 700, letterSpacing: '-0.02em' }}>
+            <h2
+              className="m-0 mb-10 text-3xl font-bold flex items-center gap-3"
+              style={{ fontFamily: "'Kode Mono', monospace", fontWeight: 700, letterSpacing: '-0.02em' }}
+            >
               <img src={artworkLogo} alt="" className="h-10 w-auto object-contain" />
               Artworks
             </h2>
@@ -697,7 +764,10 @@ function App() {
               ))}
             </div>
             <div className="mt-12 pt-8 border-t border-border/40 text-center">
-              <h3 className="m-0 text-3xl font-bold flex items-center justify-center gap-3" style={{ fontFamily: "'Kode Mono', monospace", fontWeight: 700, letterSpacing: '-0.02em' }}>
+              <h3
+                className="m-0 text-3xl font-bold flex items-center justify-center gap-3"
+                style={{ fontFamily: "'Kode Mono', monospace", fontWeight: 700, letterSpacing: '-0.02em' }}
+              >
                 <img src={artworkLogo} alt="" className="h-10 w-auto object-contain" />
                 <img src={instagramLogo} alt="" className="h-10 w-auto object-contain" />
                 <a
@@ -713,27 +783,31 @@ function App() {
           </section>
 
           <section id="contact" className="py-20 border-t border-border/40 text-center">
-            <h2 className="m-0 mb-6 text-3xl font-bold flex items-center justify-center gap-3" style={{ fontFamily: "'Kode Mono', monospace", fontWeight: 700, letterSpacing: '-0.02em' }}>
+            <h2
+              className="m-0 mb-6 text-3xl font-bold flex items-center justify-center gap-3"
+              style={{ fontFamily: "'Kode Mono', monospace", fontWeight: 700, letterSpacing: '-0.02em' }}
+            >
               <img src={contactLogo} alt="" className="h-10 w-auto object-contain" />
               Let's build something memorable.
             </h2>
             <p className="text-text/80 mb-6">Open to commissions, collaborations, and creative partnerships.</p>
             <div className="space-y-4">
-                            <div>
+              <div>
                 <a href="mailto:haniejunio19@gmail.com" className="link-underline text-lg text-text">
                   haniejunio19@gmail.com
                 </a>
               </div>
               <div className="flex items-center justify-center gap-2">
                 <img src={phLogo} alt="" className="w-5 h-5 object-contain" />
-                <p color='#ffffff'>+63</p><p> 0930 315 9167</p>
+                <p color="#ffffff">+63</p>
+                <p> 0930 315 9167</p>
               </div>
             </div>
           </section>
         </main>
 
         <footer className="text-center py-10 text-text/70 text-sm border-t border-border/40 font-mono">
-          © {currentYear} HFMJ. All rights reserved. 
+          © {currentYear} HFMJ. All rights reserved.
         </footer>
       </div>
 
