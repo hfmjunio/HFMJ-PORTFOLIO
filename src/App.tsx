@@ -15,7 +15,6 @@ import reflectifyGenerateset from './assets/project_assets/reflectify/generatese
 import reflectifyQuizzes from './assets/project_assets/reflectify/quizzes.png'
 import reflectifyLogoImg from './assets/project_assets/reflectify/reflectifylogo.png'
 import skypetsLogoImg from './assets/project_assets/skypets/skypetslogo.png'
-import kitkatlensLogoImg from './assets/project_assets/kitkatlens/kitkatlenslogo.jpg'
 import openaiLogo from './assets/project_assets/portfolio/openai.png'
 import projectsLogo from './assets/project_assets/portfolio/projects.png'
 import tsuLogo from './assets/project_assets/portfolio/tsulogo.png'
@@ -55,7 +54,7 @@ const websiteProjects = [
     logo: reflectifyLogoImg,
     type: 'Capstone Project',
     description:
-      'A Learning Management System (LMS) app with spaced-repetition flashcards, auto-generated quizzes (OpenAI GPT-4o mini integration), and a built-in pomodoro timer to help students plan and track focused study sessions.',
+      'Main Developer, Full-Stack. Built the front end and back end using React, Ionic, and Firebase for a web and mobile application that uses the OpenAI GPT-4o mini API to automatically generate flashcards and improve student learning and engagement.',
     stack: ['react', 'vite', 'typescript', 'nodejs', 'render', 'cloudinary', 'firebase', 'openai', 'figma'],
     screenshots: [
       { label: 'Login', image: reflectifyLogin },
@@ -83,7 +82,7 @@ const websiteProjects = [
     logo: skypetsLogoImg,
     type: 'Case Study Project',
     description:
-      'A memorial gallery where people can create lasting tributes for pets who have passed away, utilizing MySQL for data storage and Cloudinary for photo memory hosting.',
+      'Main Developer, Full-Stack. Built a web and mobile tribute gallery application where users can memorialize departed pets using PHP, MySQL, and Cloudinary.',
     stack: ['php', 'mysql', 'cloudinary', 'figma'],
     videoUrl: 'https://www.youtube.com/embed/PmhS-wPU3Zw',
   },
@@ -97,22 +96,7 @@ const websiteProjects = [
     stack: ['react', 'vite', 'typescript'],
   },
   
-  {
-    title: 'SkyPets Official',
-    type: 'Ongoing Solo Project',
-    status: 'ongoing',
-    description:
-      'The official, production version of SkyPets — expanding on the original case study with a live platform for creating and sharing pet memorials.',
-    stack: [],
-  },
-  {
-    title: 'kitkat.lens_',
-    logo: kitkatlensLogoImg,
-    type: 'Ongoing Solo Project',
-    status: 'ongoing',
-    description: 'A landing page project currently in development.',
-    stack: [],
-  },
+  
 ]
 
 const artworkPieces = [
@@ -481,10 +465,12 @@ function App() {
         <main>
           <section id="about" className="py-16 border-t border-border/40">
             <div className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-6">
-              <h2 className="m-0 text-2xl font-normal">About</h2>
+              <h2 className="m-0 text-2xl font-normal">Professional Summary</h2>
               <p className="max-w-[560px] text-text/80 leading-relaxed">
-                My work blends visual design, web development, and creative direction to create
-                interfaces that feel clear, expressive, and easy to use.
+                Fresh graduate with hands-on experience building full-stack web and mobile
+                applications plus practical IT support experience in a government office. TESDA
+                NC II certified in Computer Systems Servicing, with CCNA coursework in networking.
+                Seeking an entry-level Web Developer or IT Support role.
               </p>
             </div>
           </section>
@@ -508,9 +494,9 @@ function App() {
                         Education
                       </h3>
                       <h4 className="text-lg font-normal m-0 text-text mb-1">
-                        Bachelor of Science in Information Technology (Cum Laude)
+                        Bachelor of Science in Information Technology
                       </h4>
-                      <p className="text-sm text-text/80 m-0">Major in Web and Mobile Application</p>
+                      <p className="text-sm text-text/80 m-0">Cum Laude · Major in Web and Mobile Application</p>
                       <p className="text-sm font-medium text-text m-0">Tarlac State University</p>
                       <p className="text-xs text-text/70 m-0 font-mono mt-2">2022–2026</p>
                     </div>
@@ -524,13 +510,19 @@ function App() {
                       <h3 className="text-sm font-semibold tracking-wider text-text/70 uppercase mb-3 font-mono">
                         Experience
                       </h3>
-                      <h4 className="text-lg font-normal m-0 text-text mb-1">IT Support Intern (4 Months OJT)</h4>
+                      <h4 className="text-lg font-normal m-0 text-text mb-1">
+                        On-the-Job Trainee, IT Support and Data Encoder
+                      </h4>
                       <p className="text-sm font-medium text-text m-0">
                         Provincial Government of Tarlac — Provincial Human Resource Management Office
                       </p>
-                      <p className="text-xs text-text/70 m-0 mt-2">
-                        Hardware & software troubleshooting, system maintenance, and network configuration.
-                      </p>
+                      <p className="text-xs text-text/70 m-0 font-mono mt-2">February 2026 – May 2026 · 3 months</p>
+                      <ul className="text-xs text-text/80 m-0 mt-2 pl-4 space-y-1">
+                        <li>Provided IT support and troubleshot hardware and software issues.</li>
+                        <li>Encoded and organized employee records accurately in Microsoft Excel.</li>
+                        <li>Maintained office computers and assisted with system maintenance.</li>
+                        <li>Prepared and updated documentation for HR office operations.</li>
+                      </ul>
                     </div>
                   </div>
                 </div>
@@ -541,10 +533,13 @@ function App() {
                   </h3>
                   <ul className="space-y-2 text-sm text-text/80 m-0 pl-0 list-none">
                     <li className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent"></span> CCNA: Introduction to Networks
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent"></span> TESDA NC II: Computer Systems Servicing, 2026
                     </li>
                     <li className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent"></span> CCNAv7: Switching, Routing, and Wireless Essentials
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent"></span> CCNA: Introduction to Networks, 2023
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent"></span> CCNAv7: Switching, Routing, and Wireless Essentials, 2023
                     </li>
                   </ul>
                 </div>
@@ -558,24 +553,26 @@ function App() {
                   </h3>
                   <div className="space-y-3 text-sm text-text/80">
                     <div>
-                      <strong className="text-text font-medium">Languages & Frameworks:</strong> JavaScript,
-                      TypeScript, React, Java, HTML, CSS, Basic Backend, Server Setup, API Integration
+                      <strong className="text-text font-medium">Web & Mobile Development:</strong> JavaScript,
+                      TypeScript, React, HTML, CSS, Java, API Integration, Backend Server Setup, Expo,
+                      Capacitor, Ionic
                     </div>
                     <div>
-                      <strong className="text-text font-medium">Mobile & Tools:</strong> Capacitor, Ionic, Git,
-                      GitHub, Firebase
+                      <strong className="text-text font-medium">Tools & Platforms:</strong> Git, GitHub,
+                      Firebase, Figma, Canva, Claude Code, Agile Scrum
                     </div>
                     <div>
-                      <strong className="text-text font-medium">Creative Skills:</strong> Digital Art, Graphic
-                      Design, UI/UX Design
+                      <strong className="text-text font-medium">IT Support & Networking:</strong> Hardware
+                      and Software Troubleshooting, System Maintenance, Network Configuration, Computer
+                      Systems Servicing
                     </div>
                     <div>
-                      <strong className="text-text font-medium">IT Support:</strong> Hardware & Software
-                      Troubleshooting, System Maintenance, Network Configuration, Data Entry & Documentation
+                      <strong className="text-text font-medium">Concepts:</strong> Object-Oriented Programming,
+                      UI/UX Design, Technical Documentation, Data Entry
                     </div>
                     <div>
-                      <strong className="text-text font-medium">Professional Competencies:</strong> Teamwork and
-                      Collaboration, Time Management
+                      <strong className="text-text font-medium">Soft Skills:</strong> Organized, Time
+                      Management, Teamwork, Adaptable
                     </div>
                   </div>
                 </div>
@@ -586,20 +583,20 @@ function App() {
                   </h3>
                   <ul className="space-y-2 text-sm text-text/80 m-0 pl-0 list-none">
                     <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Web Development Training:
-                      Good Coding and Implementation
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Web Development
+                      Training: Good Coding and Implementation
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Information Session on
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Network Devices:
+                      Switches, Routers, Firewalls, and Wi-Fi Standards & Configuration
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Seminar on Network
+                      Design and Implementation
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Information Session:
                       Data Privacy Awareness
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Network Devices: Switches,
-                      Routers, Firewalls, and Wi-Fi Standards & Configuration
-                    </li>
-                    <li className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Seminar on Network Design
-                      and Implementation
                     </li>
                     <li className="flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-accent mt-2"></span> Cloud and DevOps Basics
